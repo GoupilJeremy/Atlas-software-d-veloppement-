@@ -1,0 +1,58 @@
+{
+  "id": "cpp",
+  "nom": "C++",
+  "rang": 3,
+  "paradigmes": ["procédural", "orienté objet", "générique", "fonctionnel"],
+  "typage": "statique fort",
+  "ecosysteme": "CMake, g++/clang++, Boost, Qt, Conan, vcpkg",
+  "cards": [
+    {
+      "id": "cpp-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["cpp", "overview"],
+      "resume": "C avec RAII, généricité et polymorphisme — standard dans le natif.",
+      "contenu": "## Caractéristiques\n- RAII : la ressource suit la portée (pas de `free` manuel)\n- Templates et concepts (C++20)\n- Zéro coût d'abstraction\n## Quand l'utiliser\n- Moteurs de jeu, trading haute fréquence, embarqué, navigateurs, GUI (Qt)",
+      "relations": [{ "type": "voir-aussi", "cible": "cpp-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "templates CMake modernes + CI multi-plateforme",
+      "ressources_reutilisables": ["CMake moderne type", "conanfile type"]
+    },
+    {
+      "id": "cpp-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["cpp", "anti-patterns"],
+      "resume": "Erreurs classiques générées en C++.",
+      "contenu": "## Anti-patterns fréquents\n- `new`/`delete` manuels au lieu de `std::unique_ptr`/`std::shared_ptr`\n- Copies profondes implicites (règle des 3/5 ignorée)\n- `using namespace std;` dans les headers\n- Confusion références/pointeurs, `std::move` mal placé\n- Templates illisibles sans concepts",
+      "relations": [{ "type": "evite", "cible": "cpp-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "clang-tidy + `-Werror` en CI",
+      "ressources_reutilisables": ["config clang-tidy moderne", "Core Guidelines checker"]
+    },
+    {
+      "id": "cpp-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["cpp", "craft"],
+      "resume": "Modern C++ : RAII avant tout.",
+      "contenu": "## Règles essentielles\n- Jamais de `new` nu : `unique_ptr`, `make_unique`, conteneurs STL\n- `const` par défaut, références `const&` pour les lectures\n- Préférer les algorithmes STL aux boucles manuelles\n- C++20 : concepts, `std::span`, modules quand disponibles\n- Tests unitaires (Catch2, GoogleTest)",
+      "relations": [{ "type": "complete", "cible": "cpp-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding via cookiecutter/CMake presets",
+      "ressources_reutilisables": ["CMakePresets type", "template de classe RAII"]
+    },
+    {
+      "id": "cpp-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["cpp", "decision"],
+      "resume": "Trade-offs du C++.",
+      "contenu": "## Choisir C++ si\n- Performance native + modélisation objet riche\n- Base de code existante en C++\n- Contrôle fin de la mémoire nécessaire\n## Préférer Rust si\n- Sécurité mémoire garantie par le compilateur (embarqué, systèmes)",
+      "relations": [{ "type": "voir-aussi", "cible": "rust-choisir" }, { "type": "voir-aussi", "cible": "c-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

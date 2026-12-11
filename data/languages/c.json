@@ -1,0 +1,58 @@
+{
+  "id": "c",
+  "nom": "C",
+  "rang": 2,
+  "paradigmes": ["impératif", "procédural", "structuré"],
+  "typage": "statique faible",
+  "ecosysteme": "gcc, clang, make, cmake, gdb",
+  "cards": [
+    {
+      "id": "c-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["c", "overview"],
+      "resume": "Langage système de référence, base du contrôle mémoire manuel.",
+      "contenu": "## Caractéristiques\n- Compilation native, empreinte mémoire minimale\n- Gestion manuelle de la mémoire (`malloc`/`free`)\n- Standard stable (C99, C11, C23)\n## Quand l'utiliser\n- Systèmes embarqués, noyaux, pilotes, librairies système, performance critique",
+      "relations": [{ "type": "voir-aussi", "cible": "c-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "templates CMake + CI cross-compilation",
+      "ressources_reutilisables": ["CMakeLists type", "workflow CI embarqué"]
+    },
+    {
+      "id": "c-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["c", "anti-patterns"],
+      "resume": "Erreurs dangereuses fréquentes en C.",
+      "contenu": "## Anti-patterns fréquents\n- Fuites mémoire et doubles `free`\n- Dépassements de tampon (pas de vérification de bornes)\n- Usage-after-free, pointeurs pendants\n- Ignorer les warnings du compilateur (`-Wall -Wextra`)\n- `gets()`, `strcpy()` non sûrs",
+      "relations": [{ "type": "evite", "cible": "c-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "analyse statique (clang-tidy, ASan/UBSan) en CI",
+      "ressources_reutilisables": ["config clang-tidy", "flags sanitizers"]
+    },
+    {
+      "id": "c-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["c", "craft"],
+      "resume": "Discipline mémoire et sûreté en C.",
+      "contenu": "## Règles essentielles\n- Toujours compiler avec `-Wall -Wextra -Werror`\n- Valider avec ASan/UBSan en test\n- Une seule responsabilité par fonction, noms explicites\n- `const` partout où possible\n- Libérer dans l'ordre inverse d'allocation, `NULL` après `free`",
+      "relations": [{ "type": "complete", "cible": "c-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "pre-commit clang-format + scan CI",
+      "ressources_reutilisables": [".clang-format type", "template de tests unitaires"]
+    },
+    {
+      "id": "c-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["c", "decision"],
+      "resume": "Trade-offs du C.",
+      "contenu": "## Choisir C si\n- Contrainte mémoire/embarqué forte\n- Interface système ou ABI C requise\n- Performance déterministe exigée\n## Préférer C++/Rust si\n- Le projet grossit (RAII, conteneurs sûrs réduisent les bugs mémoire)",
+      "relations": [{ "type": "voir-aussi", "cible": "cpp-choisir" }, { "type": "voir-aussi", "cible": "rust-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

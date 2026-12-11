@@ -1,0 +1,58 @@
+{
+  "id": "python",
+  "nom": "Python",
+  "rang": 1,
+  "paradigmes": ["impératif", "orienté objet", "fonctionnel"],
+  "typage": "dynamique fort, hints optionnels (PEP 484)",
+  "ecosysteme": "pip, PyPI, venv, conda, pytest",
+  "cards": [
+    {
+      "id": "python-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["python", "overview"],
+      "resume": "Langage généraliste lisible, dominant en data, IA et scripting.",
+      "contenu": "## Caractéristiques\n- Syntaxe claire basée sur l'indentation\n- Typage dynamique avec hints optionnels (`int`, `list[str]`)\n- Vaste écosystème (data science, web, IA, automatisation)\n## Quand l'utiliser\n- Prototypage rapide, data/IA, scripts, backends web (Django, FastAPI)",
+      "relations": [{ "type": "voir-aussi", "cible": "python-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "génération de scripts data standardisés",
+      "ressources_reutilisables": ["template FastAPI", "template pytest", "pyproject.toml type"]
+    },
+    {
+      "id": "python-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["python", "anti-patterns"],
+      "resume": "Erreurs classiques générées en Python.",
+      "contenu": "## Anti-patterns fréquents\n- Ignorer les mutable default arguments (`def f(x=[])`)\n- Confondre `==` et `is`\n- Oublier que les imports sont mis en cache (effets de bord à l'import)\n- Utiliser des exceptions génériques (`except:`)\n- Générer du code Python 2 (print statement, etc.)",
+      "relations": [{ "type": "evite", "cible": "python-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "lint ruff/flake8 systématique en CI",
+      "ressources_reutilisables": ["config ruff type", "pre-commit hook"]
+    },
+    {
+      "id": "python-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["python", "craft"],
+      "resume": "Règles de base pour un code Python maintenable.",
+      "contenu": "## Règles essentielles\n- Typage progressif : hints + mypy sur le code neuf\n- Fonctions courtes, noms explicites, `snake_case`\n- Environnements virtuels par projet (`venv`)\n- Tests avec pytest, fixtures pour les dépendances\n- `pyproject.toml` comme source unique de configuration",
+      "relations": [{ "type": "complete", "cible": "python-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding de projet via cookiecutter",
+      "ressources_reutilisables": ["pyproject.toml type", "Makefile type", "CI GitHub Actions type"]
+    },
+    {
+      "id": "python-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["python", "decision"],
+      "resume": "Trade-offs typiques de Python.",
+      "contenu": "## Choisir Python si\n- Vitesse de développement > performance brute\n- Data, IA/ML, automatisation, scripting\n## Éviter si\n- Latence critique (préférer Go/Rust)\n- Application mobile native\n- Fort besoin de parallélisme CPU (GIL) sans multiprocessing",
+      "relations": [{ "type": "voir-aussi", "cible": "go-choisir" }, { "type": "voir-aussi", "cible": "rust-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

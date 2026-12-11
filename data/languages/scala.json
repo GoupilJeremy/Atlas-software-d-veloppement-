@@ -1,0 +1,58 @@
+{
+  "id": "scala",
+  "nom": "Scala",
+  "rang": 16,
+  "paradigmes": ["orienté objet", "fonctionnel"],
+  "typage": "statique fort, inférence (Hindley-Milner partiel)",
+  "ecosysteme": "JVM, sbt, Akka/Pekko, Spark, Cats/ZIO",
+  "cards": [
+    {
+      "id": "scala-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["scala", "overview"],
+      "resume": "Langage JVM fonctionnel/objet, standard du big data (Spark) et des systèmes distribués (Akka).",
+      "contenu": "## Caractéristiques\n- Fusion OO/fonctionnel sur la JVM\n- Types avancés : implicits, type classes (Cats)\n- Écosystème data : Apache Spark, streaming (Akka Streams)\n## Quand l'utiliser\n- Big data, systèmes concurrents/distribués, pipelines de données",
+      "relations": [{ "type": "voir-aussi", "cible": "scala-bonnes-pratiques" }, { "type": "voir-aussi", "cible": "java-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding sbt + template Spark job",
+      "ressources_reutilisables": ["build.sbt type", "template Spark job"]
+    },
+    {
+      "id": "scala-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["scala", "anti-patterns"],
+      "resume": "Erreurs classiques générées en Scala.",
+      "contenu": "## Anti-patterns fréquents\n- Implicits incontrôlés (résolution opaque, perfs de compilation)\n- `var` et `null` (code Java déguisé)\n- `Any`/`AnyRef` et casts\n- Syntaxe cryptique (opérateurs symboliques abusifs)\n- `Future` sans execution context explicite",
+      "relations": [{ "type": "evite", "cible": "scala-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "scalafix + `-Xfatal-warnings` en CI",
+      "ressources_reutilisables": [".scalafix.conf strict", "règles WartRemover"]
+    },
+    {
+      "id": "scala-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["scala", "craft"],
+      "resume": "Scala fonctionnel propre.",
+      "contenu": "## Règles essentielles\n- Immutabilité : `val`, collections persistantes\n- `Option`/`Either` (ou `IO` de Cats Effect/ZIO) plutôt que null/exceptions\n- Fonctions pures, effets confinés (IO)\n- Type classes (Cats) pour les comportements réutilisables\n- ScalaTest, property-based testing (ScalaCheck)",
+      "relations": [{ "type": "complete", "cible": "scala-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding sbt + Cats Effect",
+      "ressources_reutilisables": ["template IO Cats Effect", "template ScalaCheck"]
+    },
+    {
+      "id": "scala-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["scala", "decision"],
+      "resume": "Trade-offs de Scala.",
+      "contenu": "## Choisir Scala si\n- Big data (Spark) ou systèmes concurrents JVM existants\n- Équipe capable d'assumer la richesse du langage\n## Envisager Kotlin/Java si\n- Équipe plus large, besoin de simplicité et de recrutement facilité",
+      "relations": [{ "type": "voir-aussi", "cible": "kotlin-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

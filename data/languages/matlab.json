@@ -1,0 +1,58 @@
+{
+  "id": "matlab",
+  "nom": "MATLAB",
+  "rang": 18,
+  "paradigmes": ["matriciel", "fonctionnel", "orienté objet"],
+  "typage": "dynamique",
+  "ecosysteme": "MathWorks, toolboxes (Signal, Control, Deep Learning), Simulink",
+  "cards": [
+    {
+      "id": "matlab-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["matlab", "overview"],
+      "resume": "Environnement propriétaire de calcul numérique matriciel, standard en ingénierie.",
+      "contenu": "## Caractéristiques\n- Matrices comme type natif, calcul vectorisé\n- Toolboxes spécialisées (signal, contrôle, deep learning)\n- Simulink pour la modélisation par blocs\n## Quand l'utiliser\n- Prototypage d'algorithmes numériques, contrôle-commande, traitement du signal, industrie (automobile, aéro)",
+      "relations": [{ "type": "voir-aussi", "cible": "matlab-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "génération de code C/C++ depuis MATLAB Coder",
+      "ressources_reutilisables": ["template de fonction MATLAB", "template de test unitaire MATLAB"]
+    },
+    {
+      "id": "matlab-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["matlab", "anti-patterns"],
+      "resume": "Erreurs classiques générées en MATLAB.",
+      "contenu": "## Anti-patterns fréquents\n- Boucles explicites sur des matrices (anti-vectorisation, lent)\n- Scripts monolithiques sans fonctions\n- Variables globales et `clear` abusif\n- `eval` dynamique\n- Noms de variables qui masquent des fonctions intégrées (`sum`, `filter`)",
+      "relations": [{ "type": "evite", "cible": "matlab-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "MATLAB Code Analyzer en CI",
+      "ressources_reutilisables": ["config Code Analyzer", "template de projet"]
+    },
+    {
+      "id": "matlab-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["matlab", "craft"],
+      "resume": "MATLAB propre et performant.",
+      "contenu": "## Règles essentielles\n- Vectorisation systématique (opérations matricielles, pas de boucles)\n- Fonctions dans des fichiers dédiés, un fichier = une fonction publique\n- `arguments` blocks pour valider les entrées (R2019b+)\n- Tests unitaires avec `matlab.unittest`\n- Projets MATLAB pour organiser le code, versions sous Git",
+      "relations": [{ "type": "complete", "cible": "matlab-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "MATLAB Projects + tests automatisés",
+      "ressources_reutilisables": ["template matlab.unittest", "template arguments block"]
+    },
+    {
+      "id": "matlab-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["matlab", "decision"],
+      "resume": "MATLAB vs alternatives libres.",
+      "contenu": "## Choisir MATLAB si\n- Licence disponible, intégration Simulink/toolboxes requise, industrie réglementée\n## Alternatives libres si\n- Budget contraint : Python (NumPy/SciPy) ou Julia pour le calcul scientifique",
+      "relations": [{ "type": "voir-aussi", "cible": "python-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

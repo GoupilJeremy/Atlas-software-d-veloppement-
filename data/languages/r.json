@@ -1,0 +1,58 @@
+{
+  "id": "r",
+  "nom": "R",
+  "rang": 17,
+  "paradigmes": ["fonctionnel", "vectoriel", "orienté objet (S3/S4)"],
+  "typage": "dynamique fort",
+  "ecosysteme": "CRAN, tidyverse (ggplot2, dplyr), Shiny, Quarto",
+  "cards": [
+    {
+      "id": "r-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["r", "overview"],
+      "resume": "Langage de référence pour la statistique, l'analyse de données et la visualisation.",
+      "contenu": "## Caractéristiques\n- Vecteurs comme type de base, calcul vectorisé\n- tidyverse : grammaire cohérente (dplyr, ggplot2, tidyr)\n- Reproductibilité : RMarkdown, Quarto, renv\n## Quand l'utiliser\n- Statistiques, data science académique, rapports reproductibles",
+      "relations": [{ "type": "voir-aussi", "cible": "r-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "renv pour les environnements reproductibles",
+      "ressources_reutilisables": ["template Quarto", "renv.lock type"]
+    },
+    {
+      "id": "r-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["r", "anti-patterns"],
+      "resume": "Erreurs classiques générées en R.",
+      "contenu": "## Anti-patterns fréquents\n- Boucles `for` explicites sur des vecteurs (anti-vectorisation)\n- `attach()` et modification de l'environnement global\n- `library()` au milieu du script, dépendances non épinglées\n- `T`/`F` au lieu de `TRUE`/`FALSE`\n- `==` sur des flottants, `NA` non gérés dans les comparaisons\n- Scripts non reproductibles (setwd, chemins absolus)",
+      "relations": [{ "type": "evite", "cible": "r-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "lintr + renv en CI",
+      "ressources_reutilisables": [".lintr config", "template renv"]
+    },
+    {
+      "id": "r-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["r", "craft"],
+      "resume": "R reproductible et lisible.",
+      "contenu": "## Règles essentielles\n- tidyverse : pipes `|>`, verbes dplyr, ggplot2 en couches\n- Projets RStudio/Quarto, chemins relatifs (here), jamais de `setwd`\n- renv pour figer les dépendances\n- Fonctions pures, `stopifnot` pour les préconditions\n- testthat pour les packages, Quarto pour les rapports",
+      "relations": [{ "type": "complete", "cible": "r-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "Quarto render en CI",
+      "ressources_reutilisables": ["template testthat", "template de fonction documentée"]
+    },
+    {
+      "id": "r-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["r", "decision"],
+      "resume": "R vs Python pour la data.",
+      "contenu": "## Choisir R si\n- Statistique académique, publications, communauté recherche\n- Visualisation avec ggplot2\n## Choisir Python si\n- ML/IA en production, intégration dans un SI, polyvalence généraliste",
+      "relations": [{ "type": "voir-aussi", "cible": "python-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

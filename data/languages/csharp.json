@@ -1,0 +1,58 @@
+{
+  "id": "csharp",
+  "nom": "C#",
+  "rang": 5,
+  "paradigmes": ["orienté objet", "fonctionnel", "asynchrone (async/await)"],
+  "typage": "statique fort, inférence (`var`), null-safety récente",
+  "ecosysteme": ".NET, NuGet, ASP.NET Core, Entity Framework, xUnit",
+  "cards": [
+    {
+      "id": "csharp-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["csharp", "overview"],
+      "resume": "Langage Microsoft moderne, premier choix de l'écosystème .NET.",
+      "contenu": "## Caractéristiques\n- `async`/`await` natif et performant\n- LINQ pour la manipulation de données déclarative\n- Records, pattern matching, nullable reference types\n## Quand l'utiliser\n- Applications web (ASP.NET Core), desktop (Windows), Unity, entreprise Microsoft",
+      "relations": [{ "type": "voir-aussi", "cible": "csharp-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "dotnet new templates + CI .NET",
+      "ressources_reutilisables": ["template ASP.NET Core minimal API", "template xUnit"]
+    },
+    {
+      "id": "csharp-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["csharp", "anti-patterns"],
+      "resume": "Erreurs classiques générées en C#.",
+      "contenu": "## Anti-patterns fréquents\n- `.Result` / `.Wait()` sur des async (deadlocks)\n- `async void` hors gestionnaires d'événements\n- Ignorer les nullable reference types (`#nullable disable`)\n- Requêtes N+1 avec Entity Framework\n- `catch (Exception)` sans filtrage",
+      "relations": [{ "type": "evite", "cible": "csharp-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "analyseurs Roslyn + warnings-as-errors en CI",
+      "ressources_reutilisables": [".editorconfig strict type", "config analyseurs .NET"]
+    },
+    {
+      "id": "csharp-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["csharp", "craft"],
+      "resume": "C# idiomatique moderne.",
+      "contenu": "## Règles essentielles\n- `async`/`await` de bout en bout, `ConfigureAwait(false)` en librairie\n- Records pour les DTO, immuabilité par défaut\n- Injection de dépendances native, interfaces explicites\n- `await using` / `IAsyncDisposable` pour les ressources\n- Tests xUnit/NUnit + coverlet",
+      "relations": [{ "type": "complete", "cible": "csharp-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding `dotnet new` + solution type",
+      "ressources_reutilisables": ["template de controller API", "template de repository EF"]
+    },
+    {
+      "id": "csharp-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["csharp", "decision"],
+      "resume": "Trade-offs de C#.",
+      "contenu": "## Choisir C# si\n- Écosystème Microsoft/.NET, Unity, entreprise Windows\n- Besoin de productivité avec typage fort et async natif\n## Envisager un autre langage si\n- Cible cloud hétérogène où Go/Java sont déjà en place",
+      "relations": [{ "type": "voir-aussi", "cible": "java-choisir" }, { "type": "voir-aussi", "cible": "go-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

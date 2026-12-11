@@ -1,0 +1,58 @@
+{
+  "id": "ruby",
+  "nom": "Ruby",
+  "rang": 14,
+  "paradigmes": ["orienté objet pur", "fonctionnel", "métaprogrammation"],
+  "typage": "dynamique fort",
+  "ecosysteme": "RubyGems, Rails, RSpec, Sidekiq, Rake",
+  "cards": [
+    {
+      "id": "ruby-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["ruby", "overview"],
+      "resume": "Langage objet élégant, célèbre pour Ruby on Rails et la productivité développeur.",
+      "contenu": "## Caractéristiques\n- Tout est objet, métaprogrammation souple\n- Convention over configuration (Rails)\n- blocs/procs/lambdas, énumérateurs riches\n## Quand l'utiliser\n- Startups/MVP web (Rails), scripts, DevOps (Vagrant, Chef)",
+      "relations": [{ "type": "voir-aussi", "cible": "ruby-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "générateur Rails + template RSpec",
+      "ressources_reutilisables": ["rails new template", "template RSpec"]
+    },
+    {
+      "id": "ruby-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["ruby", "anti-patterns"],
+      "resume": "Erreurs classiques générées en Ruby.",
+      "contenu": "## Anti-patterns fréquents\n- Monkey-patching abusif, métaprogrammation illisible\n- N+1 queries (ActiveRecord sans `includes`)\n- `rescue` nu qui étouffe les exceptions\n- Variables globales, méthodes trop longues dans les contrôleurs\n- Code Ruby 2.x obsolète (hash rockets, `=>` inutiles)",
+      "relations": [{ "type": "evite", "cible": "ruby-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "RuboCop strict + bullet (N+1) en CI",
+      "ressources_reutilisables": [".rubocop.yml strict", "gem bullet"]
+    },
+    {
+      "id": "ruby-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["ruby", "craft"],
+      "resume": "Ruby idiomatique.",
+      "contenu": "## Règles essentielles\n- Service objects / form objects pour la logique métier\n- `includes`/`preload` systématiques pour éviter le N+1\n- Exceptions explicites, jamais de `rescue` nu\n- Tests RSpec, factories (FactoryBot)\n- RuboCop + `bundle audit` en CI",
+      "relations": [{ "type": "complete", "cible": "ruby-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding Rails standardisé",
+      "ressources_reutilisables": ["template de service object", "config RSpec + FactoryBot"]
+    },
+    {
+      "id": "ruby-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["ruby", "decision"],
+      "resume": "Trade-offs de Ruby.",
+      "contenu": "## Choisir Ruby si\n- MVP web rapide avec équipe expérimentée Rails\n- Scripting/DevOps où l'élégance compte\n## Envisager Python/Node si\n- Recrutement facilité, data/IA, ou écosystème JS requis",
+      "relations": [{ "type": "voir-aussi", "cible": "python-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

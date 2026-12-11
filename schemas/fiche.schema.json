@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/GoupilJeremy/Atlas-software-d-veloppement-/main/schemas/fiche.schema.json",
+  "title": "Fiche Atlas",
+  "description": "Contrat de structure d'une fiche atomique de l'Atlas (frontmatter YAML d'un fichier Markdown).",
+  "type": "object",
+  "required": ["id", "titre", "pilier", "type_fiche", "resume", "relations", "tags", "frugalite", "statut", "created"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Slug unique, identique au nom du fichier (sans .md)."
+    },
+    "titre": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "pilier": { "enum": ["langages", "craft", "design-patterns", "methodologies"] },
+    "type_fiche": {
+      "enum": ["concept", "pattern", "anti-pattern", "critere-decision", "trade-off", "ressource", "template", "codemod"]
+    },
+    "resume": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 300,
+      "description": "Accroche en une à deux phrases, au-delà des généralités connues des LLM."
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "cible"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "enum": ["complete", "contredit", "exemple-de", "prerequis", "inspire", "voir-aussi"] },
+          "cible": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+        }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "frugalite": {
+      "type": "object",
+      "required": ["impact_tokens", "levier_automatisation", "ressources_reutilisables"],
+      "additionalProperties": false,
+      "properties": {
+        "impact_tokens": { "enum": ["faible", "moyen", "fort"] },
+        "levier_automatisation": { "enum": ["aucun", "snippet", "scaffold", "codemod", "generateur"] },
+        "ressources_reutilisables": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "statut": { "enum": ["brouillon", "revu", "publie"] },
+    "sources": { "type": "array", "items": { "type": "string" } },
+    "created": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "updated": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  }
+}

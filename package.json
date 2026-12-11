@@ -1,0 +1,11 @@
+{
+  "name": "atlas-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Atlas Web — LLM wiki / second brain (MVP statique HTML5/CSS3/Web Components)",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "validate": "node tools/validate.mjs"
+  }
+}

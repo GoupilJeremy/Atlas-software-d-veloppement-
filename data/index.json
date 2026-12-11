@@ -1,0 +1,27 @@
+{
+  "titre": "Atlas Web — MVP",
+  "version": "0.1.0",
+  "piliers": ["langages", "craft", "patterns", "methodologies"],
+  "langages": [
+    { "id": "python", "nom": "Python", "rang": 1 },
+    { "id": "c", "nom": "C", "rang": 2 },
+    { "id": "cpp", "nom": "C++", "rang": 3 },
+    { "id": "java", "nom": "Java", "rang": 4 },
+    { "id": "csharp", "nom": "C#", "rang": 5 },
+    { "id": "javascript", "nom": "JavaScript", "rang": 6 },
+    { "id": "typescript", "nom": "TypeScript", "rang": 7 },
+    { "id": "go", "nom": "Go", "rang": 8 },
+    { "id": "rust", "nom": "Rust", "rang": 9 },
+    { "id": "sql", "nom": "SQL", "rang": 10 },
+    { "id": "php", "nom": "PHP", "rang": 11 },
+    { "id": "kotlin", "nom": "Kotlin", "rang": 12 },
+    { "id": "swift", "nom": "Swift", "rang": 13 },
+    { "id": "ruby", "nom": "Ruby", "rang": 14 },
+    { "id": "dart", "nom": "Dart", "rang": 15 },
+    { "id": "scala", "nom": "Scala", "rang": 16 },
+    { "id": "r", "nom": "R", "rang": 17 },
+    { "id": "matlab", "nom": "MATLAB", "rang": 18 },
+    { "id": "perl", "nom": "Perl", "rang": 19 },
+    { "id": "bash", "nom": "Bash / Shell", "rang": 20 }
+  ]
+}

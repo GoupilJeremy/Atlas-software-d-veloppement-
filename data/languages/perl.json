@@ -1,0 +1,58 @@
+{
+  "id": "perl",
+  "nom": "Perl",
+  "rang": 19,
+  "paradigmes": ["impératif", "fonctionnel", "orienté objet"],
+  "typage": "dynamique",
+  "ecosysteme": "CPAN, scripts système legacy, regex de référence",
+  "cards": [
+    {
+      "id": "perl-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["perl", "overview"],
+      "resume": "Langage de scripting historique, roi du traitement de texte et des regex.",
+      "contenu": "## Caractéristiques\n- Regex natives et puissantes, contexte scalaire/vecteur\n- CPAN : archive immense de modules\n- `use strict; use warnings;` indispensables\n## Quand l'utiliser\n- Maintenance de scripts legacy, ETL texte, administration système ancienne",
+      "relations": [{ "type": "voir-aussi", "cible": "perl-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "perlcritic en CI sur le code legacy touché",
+      "ressources_reutilisables": ["template de script strict", ".perlcriticrc"]
+    },
+    {
+      "id": "perl-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["perl", "anti-patterns"],
+      "resume": "Erreurs classiques générées en Perl.",
+      "contenu": "## Anti-patterns fréquents\n- Code sans `use strict; use warnings;`\n- Variables globales, symboles spéciaux non maîtrisés (`$_`, `@_`)\n- Regex non ancrées, échappements oubliés\n- `qw()` et opérateurs de liste confondus\n- Générer du Perl 5 ancien sans pragma modernes",
+      "relations": [{ "type": "evite", "cible": "perl-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "perlcritic --severity gentle en CI",
+      "ressources_reutilisables": ["config perlcritic", "template de test Test::More"]
+    },
+    {
+      "id": "perl-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["perl", "craft"],
+      "resume": "Perl moderne maintenable.",
+      "contenu": "## Règles essentielles\n- `use strict; use warnings; use v5.x;` systématiques\n- `my` pour toutes les variables, portée la plus courte possible\n- Fonctions avec signature explicite (`use feature 'signatures'`)\n- Modules CPAN plutôt que réinventer\n- Tests Test::More / Test2",
+      "relations": [{ "type": "complete", "cible": "perl-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "cpanm pour les dépendances reproductibles",
+      "ressources_reutilisables": ["cpanfile type", "template Test2"]
+    },
+    {
+      "id": "perl-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["perl", "decision"],
+      "resume": "Perl aujourd'hui : legacy avant tout.",
+      "contenu": "## Choisir Perl si\n- Maintenance de scripts existants, expertise disponible\n## Nouveau projet : préférer\n- Python (lisibilité, écosystème) ou Bash (scripts système simples)",
+      "relations": [{ "type": "voir-aussi", "cible": "python-choisir" }, { "type": "voir-aussi", "cible": "bash-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "sql",
+  "nom": "SQL",
+  "rang": 10,
+  "paradigmes": ["déclaratif"],
+  "typage": "statique (schéma), dialectes : PostgreSQL, MySQL, SQLite...",
+  "ecosysteme": "PostgreSQL, MySQL/MariaDB, SQLite, ORMs (SQLAlchemy, Prisma, EF)",
+  "cards": [
+    {
+      "id": "sql-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["sql", "overview"],
+      "resume": "Langage déclaratif d'interrogation et de modélisation des données.",
+      "contenu": "## Caractéristiques\n- SELECT/INSERT/UPDATE/DELETE déclaratifs\n- Jointures, agrégations (GROUP BY), fenêtres (window functions)\n- Schéma typé, contraintes (PK, FK, CHECK, UNIQUE)\n## Quand l'utiliser\n- Toute persistance de données structurées (OLTP)",
+      "relations": [{ "type": "voir-aussi", "cible": "sql-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "migrations versionnées (Flyway, Alembic, Prisma migrate)",
+      "ressources_reutilisables": ["template de migration", "conventions de nommage"]
+    },
+    {
+      "id": "sql-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["sql", "anti-patterns"],
+      "resume": "Erreurs SQL classiques générées par les LLM.",
+      "contenu": "## Anti-patterns fréquents\n- `SELECT *` en production\n- Requêtes N+1 (boucles applicatives sur des résultats)\n- Injection SQL (concaténation de chaînes)\n- Pas d'index sur les colonnes de jointure/filtre fréquentes\n- `NULL` traité comme une valeur (pièges des comparaisons NULL)\n- Mutations sans transaction explicite",
+      "relations": [{ "type": "evite", "cible": "sql-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "revue de requêtes + EXPLAIN en CI lente",
+      "ressources_reutilisables": ["linter sqlfluff", "template de revue EXPLAIN"]
+    },
+    {
+      "id": "sql-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["sql", "craft"],
+      "resume": "SQL propre et performant.",
+      "contenu": "## Règles essentielles\n- Colonnes explicites, alias clairs, `JOIN` explicites\n- Index sur FK et colonnes filtrées ; mesurer avec EXPLAIN\n- Transactions courtes, niveaux d'isolation adaptés\n- Normalisation jusqu'à la 3NF, dénormaliser avec justification\n- Paramétrer les requêtes (jamais de concaténation)",
+      "relations": [{ "type": "complete", "cible": "sql-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "ORM configuré + migrations automatiques",
+      "ressources_reutilisables": ["template de schéma initial", "guide EXPLAIN"]
+    },
+    {
+      "id": "sql-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["sql", "decision"],
+      "resume": "SQL vs alternatives de stockage.",
+      "contenu": "## SQL relationnel si\n- Données structurées, intégrité référentielle, requêtes analytiques (OLAP)\n## NoSQL (document/clé-valeur) si\n- Schéma évolutif, forte volumétrie en écriture horizontale\n## Toujours SQL pour\n- La majorité des applications métier standard",
+      "relations": [{ "type": "voir-aussi", "cible": "python-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

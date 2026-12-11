@@ -1,0 +1,58 @@
+{
+  "id": "kotlin",
+  "nom": "Kotlin",
+  "rang": 12,
+  "paradigmes": ["orienté objet", "fonctionnel"],
+  "typage": "statique fort, inférence, null-safety",
+  "ecosysteme": "JVM, Android (langage officiel), Spring, Gradle, Ktor",
+  "cards": [
+    {
+      "id": "kotlin-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["kotlin", "overview"],
+      "resume": "Langage JVM moderne et concis, officiel pour Android.",
+      "contenu": "## Caractéristiques\n- Null-safety intégré (`?`, `?:`, `!!` à éviter)\n- Data classes, sealed classes, coroutines\n- Interopérabilité totale avec Java\n## Quand l'utiliser\n- Android natif, backends JVM modernes (Ktor/Spring)",
+      "relations": [{ "type": "voir-aussi", "cible": "kotlin-bonnes-pratiques" }, { "type": "voir-aussi", "cible": "java-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding Gradle + Android Studio templates",
+      "ressources_reutilisables": ["template de data class", "template coroutine"]
+    },
+    {
+      "id": "kotlin-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["kotlin", "anti-patterns"],
+      "resume": "Erreurs classiques générées en Kotlin.",
+      "contenu": "## Anti-patterns fréquents\n- `!!` (force non-null) partout au lieu de null-safety\n- Mutabilité (`var`) par défaut au lieu de `val`\n- `lateinit` abusif\n- Blocs `run`/`let`/`apply` utilisés au hasard\n- Ignorer les coroutines au profit de threads",
+      "relations": [{ "type": "evite", "cible": "kotlin-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "detekt + règles no-!! en CI",
+      "ressources_reutilisables": ["config detekt strict", "règle custom no-!!"]
+    },
+    {
+      "id": "kotlin-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["kotlin", "craft"],
+      "resume": "Kotlin idiomatique.",
+      "contenu": "## Règles essentielles\n- `val` par défaut, `var` justifié ; immuabilité des data classes\n- Exploiter le null-safety (`?.`, `?:`), bannir `!!`\n- `sealed class` pour les états, pattern matching (`when`)\n- Coroutines + `suspend` pour l'async, `Flow` pour les streams\n- Tests JUnit5 + Kotest/MockK",
+      "relations": [{ "type": "complete", "cible": "kotlin-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding + tests Kotest",
+      "ressources_reutilisables": ["template sealed class", "template Flow"]
+    },
+    {
+      "id": "kotlin-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["kotlin", "decision"],
+      "resume": "Trade-offs de Kotlin.",
+      "contenu": "## Choisir Kotlin si\n- Android (choix par défaut Google)\n- Backend JVM avec une syntaxe plus concise et sûre que Java\n## Rester sur Java si\n- Base de code Java massive, équipe non formée",
+      "relations": [{ "type": "voir-aussi", "cible": "java-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

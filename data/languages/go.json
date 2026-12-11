@@ -1,0 +1,58 @@
+{
+  "id": "go",
+  "nom": "Go",
+  "rang": 8,
+  "paradigmes": ["impératif", "concurrent (goroutines, channels)"],
+  "typage": "statique fort, inférence",
+  "ecosysteme": "go toolchain, modules, standard library riche, Docker écrit en Go",
+  "cards": [
+    {
+      "id": "go-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["go", "overview"],
+      "resume": "Langage système simple et concurrent, roi du cloud et des CLI.",
+      "contenu": "## Caractéristiques\n- Compilation ultra-rapide, binaire statique unique\n- Concurrence intégrée : goroutines + channels, `err` explicite\n- Standard library très fournie (net/http, encoding/json...)\n## Quand l'utiliser\n- Microservices, CLI, outils DevOps/cloud (Docker, Kubernetes)",
+      "relations": [{ "type": "voir-aussi", "cible": "go-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding `go mod init` + Makefile type",
+      "ressources_reutilisables": ["template de service HTTP", "template de CLI cobra"]
+    },
+    {
+      "id": "go-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["go", "anti-patterns"],
+      "resume": "Erreurs classiques générées en Go.",
+      "contenu": "## Anti-patterns fréquents\n- Ignorer les erreurs (`_ =` ou err non vérifié)\n- Goroutines orphelines / fuites de goroutines (oubli de `context`)\n- Data races (accès concurrents non protégés)\n- `panic` pour la gestion d'erreurs métier\n- Interfaces trop grandes, `interface{}`/`any` abusif",
+      "relations": [{ "type": "evite", "cible": "go-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "`go vet` + `-race` en CI, golangci-lint",
+      "ressources_reutilisables": ["config golangci-lint", "template de test avec -race"]
+    },
+    {
+      "id": "go-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["go", "craft"],
+      "resume": "Go idiomatique.",
+      "contenu": "## Règles essentielles\n- Toujours vérifier `err`, le retourner tôt (`if err != nil`)\n- `context.Context` en premier paramètre pour la propagation d'annulation\n- Interfaces petites, définies côté consommateur\n- `go fmt`, `go vet`, tests table-driven avec `testing`\n- Pas d'ORM lourd : `database/sql` + sqlc ou requêtes explicites",
+      "relations": [{ "type": "complete", "cible": "go-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "génération de code SQL via sqlc",
+      "ressources_reutilisables": ["template table-driven test", "template middleware HTTP"]
+    },
+    {
+      "id": "go-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["go", "decision"],
+      "resume": "Trade-offs de Go.",
+      "contenu": "## Choisir Go si\n- Services réseau, CLI, outils cloud, équipe devant livrer vite\n- Binaire unique déployable partout\n## Envisager Rust si\n- Performance extrême ou sécurité mémoire critique\n## Envisager Python si\n- Data/IA plutôt que services",
+      "relations": [{ "type": "voir-aussi", "cible": "rust-choisir" }, { "type": "voir-aussi", "cible": "python-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

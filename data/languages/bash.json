@@ -1,0 +1,58 @@
+{
+  "id": "bash",
+  "nom": "Bash / Shell",
+  "rang": 20,
+  "paradigmes": ["impératif", "scripting"],
+  "typage": "aucun (chaînes)",
+  "ecosysteme": "Bash, coreutils, shellcheck, bats, make",
+  "cards": [
+    {
+      "id": "bash-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["bash", "overview"],
+      "resume": "Langage de scripting système, colle de toute automatisation DevOps.",
+      "contenu": "## Caractéristiques\n- Exécution de commandes, pipes, redirections\n- Variables, fonctions, structures de contrôle\n- Écosystème : coreutils, awk, sed, jq\n## Quand l'utiliser\n- Automatisation, CI/CD, scripts de déploiement, glue entre outils",
+      "relations": [{ "type": "voir-aussi", "cible": "bash-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "shellcheck + bats en CI",
+      "ressources_reutilisables": [".shellcheckrc", "template de script CI"]
+    },
+    {
+      "id": "bash-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["bash", "anti-patterns"],
+      "resume": "Erreurs classiques et dangereuses en shell.",
+      "contenu": "## Anti-patterns fréquents\n- Variables non quotées (`$VAR` sans guillemets → word splitting/globbing)\n- `rm -rf $DIR/` avec variable vide (catastrophe)\n- `cat file | grep` inutile (préférer `grep file`)\n- Pas de `set -euo pipefail`\n- Parsing de `ls` (jamais !)\n- `eval` sur des entrées utilisateur",
+      "relations": [{ "type": "evite", "cible": "bash-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "shellcheck -S warning minimum en CI",
+      "ressources_reutilisables": ["config shellcheck", "template de script sûr"]
+    },
+    {
+      "id": "bash-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["bash", "craft"],
+      "resume": "Scripts shell sûrs et lisibles.",
+      "contenu": "## Règles essentielles\n- En-tête `#!/usr/bin/env bash` + `set -euo pipefail`\n- Toujours quoter : `\"$VAR\"`, `\"${VAR}\"`\n- Fonctions petites, `local` pour les variables\n- `[[ ]]` plutôt que `[ ]`, `(( ))` pour l'arithmétique\n- `jq` pour le JSON, jamais de sed sur du JSON\n- Tests avec bats, shellcheck en pre-commit",
+      "relations": [{ "type": "complete", "cible": "bash-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "pre-commit shellcheck + bats",
+      "ressources_reutilisables": ["template de script avec garde-fous", "template de test bats"]
+    },
+    {
+      "id": "bash-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["bash", "decision"],
+      "resume": "Shell vs alternatives de scripting.",
+      "contenu": "## Choisir Bash si\n- Glue système, CI, déploiement, tâches < ~100 lignes\n## Choisir Python si\n- Logique complexe, parsing structuré, besoin de tests riches\n## Toujours\n- Un Makefile ou un task runner au-dessus pour orchestrer",
+      "relations": [{ "type": "voir-aussi", "cible": "python-choisir" }, { "type": "voir-aussi", "cible": "perl-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

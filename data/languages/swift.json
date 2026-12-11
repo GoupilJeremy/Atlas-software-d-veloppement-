@@ -1,0 +1,58 @@
+{
+  "id": "swift",
+  "nom": "Swift",
+  "rang": 13,
+  "paradigmes": ["orienté objet", "fonctionnel", "protocolaire"],
+  "typage": "statique fort, inférence, optionals sûrs",
+  "ecosysteme": "Apple (iOS/macOS), SwiftUI, Combine, Swift Package Manager, Vapor",
+  "cards": [
+    {
+      "id": "swift-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["swift", "overview"],
+      "resume": "Langage Apple moderne, sûr et rapide, pour tout l'écosystème Apple.",
+      "contenu": "## Caractéristiques\n- Optionals (`?`, `guard let`, `if let`) : pas de null pointer\n- Value types (struct) par défaut, protocoles (POO protocolaire)\n- SwiftUI pour l'UI, async/await natif\n## Quand l'utiliser\n- Applications iOS, iPadOS, macOS, watchOS, tvOS, backends Vapor",
+      "relations": [{ "type": "voir-aussi", "cible": "swift-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding Xcode SPM + CI xcodebuild",
+      "ressources_reutilisables": ["template SwiftUI view", "template SPM package"]
+    },
+    {
+      "id": "swift-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["swift", "anti-patterns"],
+      "resume": "Erreurs classiques générées en Swift.",
+      "contenu": "## Anti-patterns fréquents\n- Force unwrap `!` systématique\n- `Any` et casts forcés (`as!`)\n- Massives View Controllers (MVC non maîtrisé)\n- Retenues de cycles (closures `[weak self]`)\n- Ignorer `Codable` au profit de parsing manuel JSON\n- UI UIKit legacy générée au lieu de SwiftUI",
+      "relations": [{ "type": "evite", "cible": "swift-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "SwiftLint + règle no-force-unwrap en CI",
+      "ressources_reutilisables": [".swiftlint.yml strict", "template Codable"]
+    },
+    {
+      "id": "swift-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["swift", "craft"],
+      "resume": "Swift idiomatique.",
+      "contenu": "## Règles essentielles\n- `let` par défaut, `var` rare ; struct plutôt que class\n- `guard let` tôt, éviter `!`\n- Protocoles + extensions pour le comportement (composition)\n- `async`/`await` et `actor` pour la concurrence\n- `Codable` pour le JSON, tests XCTest",
+      "relations": [{ "type": "complete", "cible": "swift-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "SPM + tests XCTest automatisés",
+      "ressources_reutilisables": ["template de modèle Codable", "template de ViewModel"]
+    },
+    {
+      "id": "swift-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["swift", "decision"],
+      "resume": "Trade-offs de Swift.",
+      "contenu": "## Choisir Swift si\n- Cible Apple exclusive (iOS/macOS)\n- Backend Swift (Vapor) pour partager le code avec le mobile\n## Multiplateforme (Kotlin Multiplatform, Flutter/Dart) si\n- Android + iOS doivent partager une base de code",
+      "relations": [{ "type": "voir-aussi", "cible": "kotlin-choisir" }, { "type": "voir-aussi", "cible": "dart-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

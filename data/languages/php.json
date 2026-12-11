@@ -1,0 +1,58 @@
+{
+  "id": "php",
+  "nom": "PHP",
+  "rang": 11,
+  "paradigmes": ["impératif", "orienté objet", "fonctionnel"],
+  "typage": "dynamique, typage fort optionnel (PHP 8+), JIT",
+  "ecosysteme": "Composer, Laravel, Symfony, WordPress, PHP-FPM",
+  "cards": [
+    {
+      "id": "php-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["php", "overview"],
+      "resume": "Langage web historique, mature et rapide avec PHP 8 + opcache/JIT.",
+      "contenu": "## Caractéristiques\n- Déploiement simple (fichiers servis directement)\n- PHP 8 : union types, enums, readonly, attributs, JIT\n- Écosystème Laravel/Symfony très productif\n## Quand l'utiliser\n- CMS (WordPress), e-commerce, applications web hébergées classiquement",
+      "relations": [{ "type": "voir-aussi", "cible": "php-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding Laravel/Symfony + Docker type",
+      "ressources_reutilisables": ["docker-compose PHP type", "template CI PHP"]
+    },
+    {
+      "id": "php-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["php", "anti-patterns"],
+      "resume": "Erreurs classiques générées en PHP.",
+      "contenu": "## Anti-patterns fréquents\n- Code legacy PHP 5 (mysql_*, variables globales, `eval`)\n- Injection SQL / XSS (echo sans échappement)\n- Logique métier dans les templates/Vues sans structure\n- Ignorer `strict_types=1`\n- Mélanger HTML et logique métier",
+      "relations": [{ "type": "evite", "cible": "php-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "PHPStan/Psalm niveau max en CI",
+      "ressources_reutilisables": ["config PHPStan niveau 8", "config Psalm"]
+    },
+    {
+      "id": "php-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["php", "craft"],
+      "resume": "PHP 8 moderne et maintenable.",
+      "contenu": "## Règles essentielles\n- `declare(strict_types=1);` en tête de chaque fichier\n- Typage de signatures et de retours partout\n- Composer autoload PSR-4, pas d'include manuel\n- Frameworks MVC (Laravel/Symfony) : contrôleurs fins, services testables\n- Échappement systématique en sortie (ou moteur de template avec auto-escape)",
+      "relations": [{ "type": "complete", "cible": "php-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding + tests PHPUnit/Pest",
+      "ressources_reutilisables": ["template de service", "config Pest"]
+    },
+    {
+      "id": "php-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["php", "decision"],
+      "resume": "Trade-offs de PHP.",
+      "contenu": "## Choisir PHP si\n- Hébergement mutualisé classique, CMS existant (WordPress)\n- Équipe PHP disponible, besoin de déploiements simples\n## Envisager Python/Node/Java si\n- Nouveau projet greenfield sans contrainte CMS/hébergement",
+      "relations": [{ "type": "voir-aussi", "cible": "python-choisir" }, { "type": "voir-aussi", "cible": "javascript-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

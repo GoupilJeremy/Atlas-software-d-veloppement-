@@ -1,0 +1,58 @@
+{
+  "id": "typescript",
+  "nom": "TypeScript",
+  "rang": 7,
+  "paradigmes": ["multi-paradigme", "orienté objet", "fonctionnel"],
+  "typage": "statique fort avec inférence, `strict` recommandé",
+  "ecosysteme": "tsc, npm, Deno/Bun, Vite, types DefinitelyTyped",
+  "cards": [
+    {
+      "id": "typescript-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["typescript", "overview"],
+      "resume": "Surcouche typée de JavaScript, standard de facto des grands projets web.",
+      "contenu": "## Caractéristiques\n- Typage statique avec inférence locale\n- `strict` : noImplicitAny, strictNullChecks...\n- Compilation vers JS, tooling riche (tsc, ts-node, tsx)\n## Quand l'utiliser\n- Toute application JS de taille moyenne ou grande, librairies publiées",
+      "relations": [{ "type": "complete", "cible": "javascript-vue-ensemble" }, { "type": "voir-aussi", "cible": "typescript-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding Vite + tsconfig strict",
+      "ressources_reutilisables": ["tsconfig strict type", "template de librairie TS"]
+    },
+    {
+      "id": "typescript-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["typescript", "anti-patterns"],
+      "resume": "Erreurs de typage courantes.",
+      "contenu": "## Anti-patterns fréquents\n- `any` partout (désactive la valeur du typage)\n- `as` abusifs au lieu de gardes de type (`type guards`)\n- Types trop larges (`object`, `Function`)\n- Ignorer `unknown` et le narrowing\n- `// @ts-ignore` systématiques\n- Générer du JS sans vérifier la config `strict`",
+      "relations": [{ "type": "evite", "cible": "typescript-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "ESLint rule no-explicit-any + tsc --strict en CI",
+      "ressources_reutilisables": ["règles ESLint TS strictes", "tsconfig strict type"]
+    },
+    {
+      "id": "typescript-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["typescript", "craft"],
+      "resume": "Typage utile, pas décoratif.",
+      "contenu": "## Règles essentielles\n- `strict: true` dès le départ, `noUncheckedIndexedAccess` si possible\n- Types étroits aux frontières (parsing/validation : zod/io-ts), `any` interdit\n- `type` vs `interface` : préférer `type` pour les unions, interfaces pour les objets extensibles\n- Génériques contraints (`<T extends ...>`), utilitaires (`Pick`, `Partial`, `Record`)\n- Tests avec Vitest, typage des mocks",
+      "relations": [{ "type": "complete", "cible": "typescript-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "validation de schéma (zod) en frontière d'API",
+      "ressources_reutilisables": ["template zod schema", "template de garde de type"]
+    },
+    {
+      "id": "typescript-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["typescript", "decision"],
+      "resume": "Trade-offs de TypeScript.",
+      "contenu": "## Choisir TypeScript si\n- Projet JS maintenable dans la durée, équipe > 1\n- Librairie publiée (types = contrat)\n## Rester en JS si\n- Prototype jetable, scripts courts, surcoût de build non justifié",
+      "relations": [{ "type": "voir-aussi", "cible": "javascript-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

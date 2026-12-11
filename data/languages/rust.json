@@ -1,0 +1,58 @@
+{
+  "id": "rust",
+  "nom": "Rust",
+  "rang": 9,
+  "paradigmes": ["multi-paradigme", "orienté objet (ownership)", "fonctionnel"],
+  "typage": "statique fort, inférence, borrow checker",
+  "ecosysteme": "cargo, crates.io, tokio, axum, clippy, rust-analyzer",
+  "cards": [
+    {
+      "id": "rust-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["rust", "overview"],
+      "resume": "Langage système sûr : ownership et borrow checker éliminent les bugs mémoire à la compilation.",
+      "contenu": "## Caractéristiques\n- Ownership, borrowing, lifetimes : mémoire sûre sans GC\n- `Result`/`Option` : gestion d'erreurs explicite\n- Performance niveau C, async via tokio\n## Quand l'utiliser\n- CLI, WebAssembly, systèmes embarqués, services haute performance/sécurité",
+      "relations": [{ "type": "voir-aussi", "cible": "rust-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding cargo + CI clippy -D warnings",
+      "ressources_reutilisables": ["template binaire CLI (clap)", "template service axum"]
+    },
+    {
+      "id": "rust-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["rust", "anti-patterns"],
+      "resume": "Erreurs classiques générées en Rust.",
+      "contenu": "## Anti-patterns fréquents\n- `.unwrap()`/`.expect()` systématiques au lieu de `?`\n- `unsafe` sans justification documentée\n- Lutter contre le borrow checker (clones inutiles, `Rc<RefCell>` par défaut)\n- `Vec` muté en boucle là où un itérateur suffit\n- Ignorer les warnings clippy",
+      "relations": [{ "type": "evite", "cible": "rust-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "clippy `-D warnings` + `cargo deny` en CI",
+      "ressources_reutilisables": ["config clippy strict", "template CI cargo"]
+    },
+    {
+      "id": "rust-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["rust", "craft"],
+      "resume": "Rust idiomatique.",
+      "contenu": "## Règles essentielles\n- Propriété par défaut : passer par référence (`&T`), `Copy` pour les petits types\n- `?` et `Result` pour propager, `thiserror`/`anyhow` pour les erreurs\n- Itérateurs et `map`/`filter` plutôt que boucles indexées\n- `Option` plutôt que null\n- Tests unitaires + `cargo test`, documentation `///` avec doctests",
+      "relations": [{ "type": "complete", "cible": "rust-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "génération d'erreurs via thiserror derive",
+      "ressources_reutilisables": ["template de crate lib", "template d'API thiserror"]
+    },
+    {
+      "id": "rust-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["rust", "decision"],
+      "resume": "Trade-offs de Rust.",
+      "contenu": "## Choisir Rust si\n- Sécurité mémoire garantie à la compilation\n- Performance C sans les risques du C/C++\n- CLI, WASM, embarqué\n## Coût à assumer\n- Courbe d'apprentissage (borrow checker), temps de compilation",
+      "relations": [{ "type": "voir-aussi", "cible": "cpp-choisir" }, { "type": "voir-aussi", "cible": "go-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

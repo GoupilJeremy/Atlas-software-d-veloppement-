@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas-web.local/schema-card.json",
+  "title": "Fiche atomique Atlas",
+  "type": "object",
+  "required": ["id", "titre", "pilier", "tags", "resume", "contenu", "relations", "impact_tokens", "levier_automatisation", "ressources_reutilisables"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "titre": { "type": "string", "minLength": 1 },
+    "pilier": { "enum": ["langages", "craft", "patterns", "methodologies"] },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "resume": { "type": "string", "minLength": 1 },
+    "contenu": { "type": "string", "minLength": 1, "description": "Markdown" },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "cible"],
+        "properties": {
+          "type": { "enum": ["voir-aussi", "complete", "evite", "depend-de"] },
+          "cible": { "type": "string", "description": "id d'une autre fiche" }
+        }
+      }
+    },
+    "impact_tokens": { "enum": ["faible", "moyen", "fort"] },
+    "levier_automatisation": { "type": "string" },
+    "ressources_reutilisables": { "type": "array", "items": { "type": "string" } }
+  }
+}

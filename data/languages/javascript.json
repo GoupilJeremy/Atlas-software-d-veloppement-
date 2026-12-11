@@ -1,0 +1,58 @@
+{
+  "id": "javascript",
+  "nom": "JavaScript",
+  "rang": 6,
+  "paradigmes": ["multi-paradigme", "fonctionnel", "orienté prototype/objets"],
+  "typage": "dynamique faible",
+  "ecosysteme": "Node.js, npm, Vite, Jest/Vitest, frameworks front (React, Vue)",
+  "cards": [
+    {
+      "id": "javascript-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["javascript", "overview"],
+      "resume": "Langage universel du web, présent du navigateur au serveur.",
+      "contenu": "## Caractéristiques\n- Moteur unique (V8, etc.), ES2024+\n- Asynchrone natif (Promise, async/await)\n- Écosystème npm immense mais hétérogène\n## Quand l'utiliser\n- Front web incontournable, backends Node, scripts, full-stack",
+      "relations": [{ "type": "voir-aussi", "cible": "typescript-vue-ensemble" }, { "type": "voir-aussi", "cible": "javascript-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding Vite + ESLint + Prettier",
+      "ressources_reutilisables": ["config Vite type", "config ESLint flat"]
+    },
+    {
+      "id": "javascript-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["javascript", "anti-patterns"],
+      "resume": "Pièges sémantiques typiques du JS.",
+      "contenu": "## Anti-patterns fréquents\n- Confondre `==` et `===`, coercion implicite\n- Mutations d'objets partagés, effets de bord cachés\n- `var` et hoisting mal maîtrisé\n- Oublier `await` ou enchaîner des `.then` chaotiques\n- `this` perdu dans les callbacks\n- Dépendances fantômes (pas de lockfile)",
+      "relations": [{ "type": "evite", "cible": "javascript-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "ESLint strict + `npm ci` en CI",
+      "ressources_reutilisables": ["config ESLint recommended", ".npmrc avec lockfile"]
+    },
+    {
+      "id": "javascript-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["javascript", "craft"],
+      "resume": "JS moderne maintenable.",
+      "contenu": "## Règles essentielles\n- `const` par défaut, `let` seulement si réassignation, jamais `var`\n- Fonctions pures privilégiées, effets de bord explicites\n- Modules ES (`import`/`export`), pas de scripts globaux\n- `async`/`await` plutôt que `.then` en chaîne\n- Tests Vitest/Jest, `npm ci` reproductible",
+      "relations": [{ "type": "complete", "cible": "javascript-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding Vite + Vitest",
+      "ressources_reutilisables": ["template de module ES", "config Prettier"]
+    },
+    {
+      "id": "javascript-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["javascript", "decision"],
+      "resume": "Trade-offs du JavaScript.",
+      "contenu": "## Choisir JavaScript si\n- Équipe web front/back, besoin de partager le code client/serveur\n## Ajouter TypeScript si\n- Codebase moyenne/grande : le typage statique réduit les régressions",
+      "relations": [{ "type": "voir-aussi", "cible": "typescript-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

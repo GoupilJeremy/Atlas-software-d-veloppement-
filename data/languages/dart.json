@@ -1,0 +1,58 @@
+{
+  "id": "dart",
+  "nom": "Dart",
+  "rang": 15,
+  "paradigmes": ["orienté objet", "fonctionnel"],
+  "typage": "statique avec inférence, sound null-safety",
+  "ecosysteme": "Flutter, pub.dev, dart analyze",
+  "cards": [
+    {
+      "id": "dart-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["dart", "overview"],
+      "resume": "Langage de Flutter pour des applications multiplateformes compilées nativement.",
+      "contenu": "## Caractéristiques\n- Compilation AOT (natif) et JIT (hot reload de Flutter)\n- Sound null-safety, records, patterns (Dart 3)\n- Un seul code pour mobile, web, desktop\n## Quand l'utiliser\n- Applications mobiles multiplateforme (Flutter)",
+      "relations": [{ "type": "voir-aussi", "cible": "dart-bonnes-pratiques" }, { "type": "voir-aussi", "cible": "kotlin-choisir" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding `flutter create` + CI flutter test",
+      "ressources_reutilisables": ["template de widget Flutter", "config analysis_options strict"]
+    },
+    {
+      "id": "dart-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["dart", "anti-patterns"],
+      "resume": "Erreurs classiques générées en Dart/Flutter.",
+      "contenu": "## Anti-patterns fréquents\n- `setState` géant au lieu de gestion d'état (Riverpod/BLoC)\n- Widgets géants monolithiques au lieu de petits widgets composables\n- `print` en production au lieu d'un logger\n- `dynamic` et casts implicites\n- Ignorer `dart analyze` et les lints",
+      "relations": [{ "type": "evite", "cible": "dart-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "`dart analyze --fatal-infos` + `flutter test` en CI",
+      "ressources_reutilisables": ["analysis_options.yaml strict", "template de test widget"]
+    },
+    {
+      "id": "dart-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["dart", "craft"],
+      "resume": "Dart/Flutter maintenable.",
+      "contenu": "## Règles essentielles\n- Petits widgets stateless, état via Riverpod/BLoC selon le projet\n- `const` constructeur partout où possible (perf)\n- `async`/`await` + `Future`/`Stream`, pas de callbacks imbriqués\n- Null-safety : `?` et `!` justifiés uniquement\n- Tests : unitaires + widget tests + `flutter analyze` en CI",
+      "relations": [{ "type": "complete", "cible": "dart-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "génération de code (freezed, json_serializable)",
+      "ressources_reutilisables": ["template freezed", "template golden test"]
+    },
+    {
+      "id": "dart-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["dart", "decision"],
+      "resume": "Trade-offs de Dart/Flutter.",
+      "contenu": "## Choisir Dart/Flutter si\n- Une base de code pour iOS + Android + web + desktop\n- Hot reload et productivité UI prioritaires\n## React Native/Expo si\n- Équipe déjà React, partage web/mobile de composants JS\n## Natif (Swift/Kotlin) si\n- Performance ou intégration plateforme poussée",
+      "relations": [{ "type": "voir-aussi", "cible": "swift-choisir" }, { "type": "voir-aussi", "cible": "javascript-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

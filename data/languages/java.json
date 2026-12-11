@@ -1,0 +1,58 @@
+{
+  "id": "java",
+  "nom": "Java",
+  "rang": 4,
+  "paradigmes": ["orienté objet", "fonctionnel (lambdas, streams)"],
+  "typage": "statique fort",
+  "ecosysteme": "JVM, Maven/Gradle, Spring, Jakarta EE, JUnit",
+  "cards": [
+    {
+      "id": "java-vue-ensemble",
+      "titre": "Vue d'ensemble",
+      "pilier": "langages",
+      "tags": ["java", "overview"],
+      "resume": "Langage objet mature, standard de l'entreprise et d'Android.",
+      "contenu": "## Caractéristiques\n- « Write once, run anywhere » sur la JVM\n- Écosystème Spring dominant pour le backend\n- Verbosité historique réduite (records, var, text blocks, Project Loom)\n## Quand l'utiliser\n- Backends d'entreprise, Android, systèmes distribués à grande échelle",
+      "relations": [{ "type": "voir-aussi", "cible": "java-bonnes-pratiques" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "générateur de projet Spring Initializr",
+      "ressources_reutilisables": ["pom.xml Spring Boot type", "template CI Gradle"]
+    },
+    {
+      "id": "java-pieges-llm",
+      "titre": "Pièges fréquents des LLM",
+      "pilier": "craft",
+      "tags": ["java", "anti-patterns"],
+      "resume": "Erreurs classiques générées en Java.",
+      "contenu": "## Anti-patterns fréquents\n- Anemic domain model (classes sans comportement)\n- `null` retourné partout au lieu d'Optional\n- Exceptions vérifiées abusives, catch vides\n- Mutabilité inutile (tout en `private` avec setters)\n- Versions obsolètes (Java 8 patterns appliqués à du code legacy non migré)",
+      "relations": [{ "type": "evite", "cible": "java-bonnes-pratiques" }],
+      "impact_tokens": "fort",
+      "levier_automatisation": "ArchUnit + Error Prone en CI",
+      "ressources_reutilisables": ["règles ArchUnit type", "config Error Prone"]
+    },
+    {
+      "id": "java-bonnes-pratiques",
+      "titre": "Bonnes pratiques clés",
+      "pilier": "craft",
+      "tags": ["java", "craft"],
+      "resume": "Java idiomatique moderne.",
+      "contenu": "## Règles essentielles\n- Immutabilité par défaut (records, `final`)\n- Streams et Optional pour la logique déclarative\n- Architecture en couches / hexagonale, DI via constructeur\n- Tests JUnit 5 + AssertJ, Testcontainers pour l'intégration",
+      "relations": [{ "type": "complete", "cible": "java-vue-ensemble" }],
+      "impact_tokens": "moyen",
+      "levier_automatisation": "scaffolding Spring Initializr + conventions",
+      "ressources_reutilisables": ["template de service Spring", "template de test Testcontainers"]
+    },
+    {
+      "id": "java-choisir",
+      "titre": "Quand l'utiliser — critères de décision",
+      "pilier": "langages",
+      "tags": ["java", "decision"],
+      "resume": "Trade-offs de Java.",
+      "contenu": "## Choisir Java si\n- Équipe enterprise, longue durée de vie du code\n- Écosystème Spring requis\n- Android natif\n## Envisager Kotlin si\n- Même cible JVM avec une syntaxe plus concise et null-safety",
+      "relations": [{ "type": "voir-aussi", "cible": "kotlin-choisir" }],
+      "impact_tokens": "faible",
+      "levier_automatisation": "checklist de décision embarquée",
+      "ressources_reutilisables": ["matrice de décision langages"]
+    }
+  ]
+}

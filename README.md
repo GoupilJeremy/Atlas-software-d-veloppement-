@@ -46,3 +46,16 @@ Chaque fiche est atomique et validable : `id`, `titre`, `pilier`
 
 Depuis la page d'un langage : **Copier le contexte LLM** (presse-papiers) ou
 **Télécharger .md** pour injecter le wiki dans un prompt.
+
+## Déploiement GitHub Pages
+
+Le site est déployé automatiquement par le workflow
+[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)
+(déclenché sur `main` et sur la branche MVP).
+
+**Activation initiale (une seule fois, manuelle) :** le `GITHUB_TOKEN` ne peut
+pas créer le site Pages, donc la première activation se fait dans
+*Settings → Pages → Build and deployment → Source → « GitHub Actions »*.
+Ensuite, chaque push sur `main` déploie le site automatiquement.
+
+URL prévue : `https://goupiljeremy.github.io/Atlas-software-d-veloppement-/`
